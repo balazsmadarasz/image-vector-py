@@ -1,0 +1,15 @@
+services:
+  db:
+    image: ankane/pgvector
+    container_name: pgvector_db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: image_search
+    ports:
+      - "5053:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
